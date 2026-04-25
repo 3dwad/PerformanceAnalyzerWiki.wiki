@@ -6,7 +6,7 @@ This page lists the most common issues first-time users run into and how to fix 
 
 Check:
 
-1. The plugin is installed under `Engine/Plugins/Marketplace/PerformanceAnalyzer`.
+1. The plugin is installed through Epic Games Launcher.
 2. The plugin is enabled in `Edit > Plugins`.
 3. The editor was restarted after enabling it.
 

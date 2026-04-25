@@ -119,7 +119,7 @@ Check the following first:
 - the CSV file still exists
 - the output directory is writable
 - the selected file is a real Unreal CSV capture
-- the engine installation is valid and includes `CSVToSVG.exe`
+- the engine installation is valid
 
 See [Troubleshooting](Troubleshooting) for more detail.
 

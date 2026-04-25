@@ -200,7 +200,7 @@ Same idea as above, but used for comparison reports.
 - Show Only Differing Metrics: On
 - Metrics to Show: focused list if needed
 
-## Advanced Team Customization
+## Configuring Report Content with JSON Files
 
 The plugin ships with configuration files under:
 
@@ -208,20 +208,116 @@ The plugin ships with configuration files under:
 PerformanceAnalyzer/Config
 ```
 
-Important files:
+These files are part of the normal product workflow. You can edit them to tailor the report structure, metric naming, budgets, and built-in guidance to your own project.
+
+If your team has project-specific metrics or different performance targets, this is where you adapt the plugin.
+
+## Main Configuration Files
+
+### `MainMetrics.json`
+
+Controls the headline metrics shown in the top-level overview.
+
+Use this file when you want to change which metrics get the most immediate visibility in reports.
+
+Examples of good candidates:
+
+- core frame timing metrics
+- draw calls
+- memory usage
+- dynamic resolution indicators
+- project-specific KPI metrics
+
+### `MetricGroups.json`
+
+Controls how metrics are grouped into report sections and graph blocks.
+
+This file defines things like:
+
+- section titles
+- metric patterns
+- ignore patterns
+- stacked graph groups
+- group main metrics
+- hierarchy trimming
+- thresholds for inclusion
+
+Use this file when you want to:
+
+- create project-specific breakdown sections
+- split large subsystems into smaller groups
+- hide noisy metric prefixes
+- change which metrics appear together
+
+### `MetricBudgets.json`
+
+Defines performance budgets for key metrics.
+
+These budgets are used for:
+
+- budget-aware highlighting
+- in-budget / over-budget messaging
+- prioritizing advice in single reports
+
+Use this file when you want to align the report with your target platform or internal performance goals.
+
+Typical examples:
+
+- `FrameTime`
+- `GameThreadTime`
+- `RenderThreadTime`
+- `GPUTime`
+- `RHI/DrawCalls`
+
+### `MetricDescriptions.json`
+
+Defines the built-in explanations shown for metrics inside the HTML report.
+
+Each description can contain:
+
+- what the metric means
+- what affects it
+- how to speed it up
+
+Use this file when you want the report to teach your team how to interpret project-specific metrics, not just generic Unreal ones.
+
+This is especially valuable if:
+
+- your designers or producers read the reports
+- you have custom CSV metrics
+- you want consistent optimization guidance across the team
+
+### `HigherIsBetterPatterns.json`
+
+Defines metrics where a higher value should be treated as better.
+
+This matters for:
+
+- comparison colorization
+- best/worst interpretation in comparison tables
+
+Examples include:
+
+- free memory style metrics
+- idle metrics
+- percentage metrics where larger values are desirable
+
+## Practical Customization Workflow
+
+For most teams, a good order is:
+
+1. Start with the shipped configuration.
+2. Generate reports from real captures.
+3. Identify missing or confusing metrics.
+4. Add or adjust descriptions in `MetricDescriptions.json`.
+5. Tune budgets in `MetricBudgets.json`.
+6. Reorganize sections in `MetricGroups.json` if needed.
+7. Promote your most important KPIs in `MainMetrics.json`.
+
+## Important Files at a Glance
 
 - `MainMetrics.json`
 - `MetricGroups.json`
 - `MetricBudgets.json`
 - `MetricDescriptions.json`
 - `HigherIsBetterPatterns.json`
-
-These files define:
-
-- headline metrics
-- graph grouping
-- budgets
-- metric explanations
-- which metrics are better when higher
-
-This is useful for teams that want to adapt the reports to their own project conventions.

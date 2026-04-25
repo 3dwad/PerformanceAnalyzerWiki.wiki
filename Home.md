@@ -45,17 +45,18 @@ If this is your first time using the plugin, follow the pages in this order:
 
 If you only want the shortest possible path to your first report:
 
-1. Install the plugin to `Engine/Plugins/Marketplace/PerformanceAnalyzer`.
+1. Install the plugin through Epic Games Launcher.
 2. Enable the plugin in Unreal Editor if needed and restart the editor.
 3. Launch your game or PIE session.
-4. Record a CSV capture with:
+4. Open the in-game console with the `~` key.
+5. Record a CSV capture with:
    - `csvprofile start`
    - reproduce gameplay
    - `csvprofile stop`
-5. Find the generated CSV in your project's `Saved/Profiling/CSV` folder.
-6. In the editor, open `Tools > PerformanceAnalyzer`.
-7. Add the CSV file, choose an output folder, and click **Generate Single Report**.
-8. The plugin writes a timestamped HTML report and opens it in an embedded browser window.
+6. Find the generated CSV in your project's `Saved/Profiling/CSV` folder.
+7. In the editor, open `Tools > PerformanceAnalyzer`.
+8. Add the CSV file, choose an output folder, and click **Generate Single Report**.
+9. The plugin writes a timestamped HTML report and opens it in an embedded browser window.
 
 > Screenshot placeholder: plugin menu entry under `Tools > PerformanceAnalyzer`
 
@@ -66,7 +67,6 @@ If you only want the shortest possible path to your first report:
 ## Notes Before You Begin
 
 - Performance Analyzer works with **CSV captures**, not Unreal Insights trace files.
-- `CSVToSVG.exe` is expected to come from the Unreal Engine installation and is resolved automatically from the engine.
 - The default report output folder is:
   - `<Project>/Saved/PerformanceReports`
 

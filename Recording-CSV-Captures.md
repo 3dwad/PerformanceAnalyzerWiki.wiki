@@ -18,7 +18,7 @@ It does **not** read:
 ## Basic Workflow
 
 1. Run your project in PIE, Standalone, or a packaged build.
-2. Open the in-game console.
+2. Open the in-game console with the `~` key.
 3. Start CSV capture.
 4. Reproduce the gameplay, scene, benchmark, or issue you want to analyze.
 5. Stop CSV capture.
@@ -37,7 +37,7 @@ csvprofile stop
 A practical example:
 
 1. Launch the map or gameplay sequence you want to profile.
-2. Open the console and run `csvprofile start`.
+2. Press `~` to open the console and run `csvprofile start`.
 3. Perform the action you care about.
 4. Run `csvprofile stop`.
 

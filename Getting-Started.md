@@ -4,13 +4,9 @@ This page covers installation, first launch, and the minimum requirements for ge
 
 ## Installation
 
-Install the plugin into:
+Install the plugin through **Epic Games Launcher**.
 
-```text
-Engine/Plugins/Marketplace/PerformanceAnalyzer
-```
-
-After installing:
+After installation:
 
 1. Open Unreal Editor.
 2. Open `Edit > Plugins`.
@@ -44,9 +40,7 @@ To create a report successfully, you need:
 
 - at least one Unreal CSV capture file
 - a valid project output folder
-- a standard Unreal Engine installation with `CSVToSVG.exe`
-
-You do **not** need to manually browse to `CSVToSVG.exe` in normal use. The plugin automatically resolves it from the engine installation.
+- a standard Unreal Engine installation
 
 ## First-Time Recommendation
 
