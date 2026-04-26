@@ -47,12 +47,15 @@ To create a report successfully, you need:
 For your very first report, keep things simple:
 
 - use one CSV file
+- prefer a packaged build if you want the most realistic numbers
 - leave **Metrics to Show** empty
 - leave **Advanced** collapsed
 - keep **Compact Report** disabled
 - choose a local output folder
 
 This gives you the fullest report and makes it easier to understand what the plugin can do before you start filtering or automating.
+
+For the most reliable performance numbers, prefer recording CSV captures from a **packaged build**. Running from the editor is useful for convenience and iteration, but the editor itself adds background workload and can introduce noise into the capture.
 
 ## Next Step
 

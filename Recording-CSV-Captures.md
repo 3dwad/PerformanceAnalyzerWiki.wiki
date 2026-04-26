@@ -25,6 +25,24 @@ It does **not** read:
 6. Locate the generated file.
 7. Feed that CSV into Performance Analyzer.
 
+## Editor Run vs Packaged Build
+
+You can record CSV captures from:
+
+- PIE
+- Standalone
+- a packaged build
+
+For the most realistic numbers, prefer a **packaged build**.
+
+Why:
+
+- a packaged build is usually closest to the real shipping runtime
+- running from the editor adds extra background workload
+- editor overhead can add noise to CPU, GPU, memory, and frame-time measurements
+
+Editor-based captures are still useful for quick iteration, but if you want numbers that are closest to final gameplay performance, use a packaged build whenever possible.
+
 ## Console Commands
 
 Use the following commands:
