@@ -43,6 +43,32 @@ A practical example:
 
 This writes a CSV capture to disk.
 
+## Recording GPU Stats
+
+Unreal's CSV profiler also supports **GPU stats**.
+
+This is important because many of the most useful report metrics come from GPU timing and GPU subsystem breakdowns.
+
+GPU CSV stats are supported even in **Test** builds where `STATS` is disabled.
+
+GPU stat recording has some overhead, so it is **disabled by default**.
+
+To enable GPU stat recording, do **one** of the following:
+
+- set `r.GPUCsvStatsEnabled 1` in the console
+- launch the game with the `-csvGpuStats` command-line argument
+
+Practical example using the console:
+
+1. Launch your project in PIE, Standalone, or a packaged build.
+2. Press `~` to open the console.
+3. Run `r.GPUCsvStatsEnabled 1`.
+4. Run `csvprofile start`.
+5. Reproduce the gameplay sequence you want to analyze.
+6. Run `csvprofile stop`.
+
+If GPU stat recording is not enabled, your CSV may still be valid, but GPU-related metrics and graphs can be missing or incomplete.
+
 ## Where Unreal Saves CSV Files
 
 In a typical project, CSV captures are written under:
