@@ -14,7 +14,7 @@ After installation:
 4. Enable the plugin if it is not already enabled.
 5. Restart the editor when prompted.
 
-<img width="1108" height="212" alt="image" src="https://github.com/user-attachments/assets/733da619-7a9e-4724-a4a2-9e9aa3317fed" />
+<img width="997" height="190" alt="image" src="https://github.com/user-attachments/assets/733da619-7a9e-4724-a4a2-9e9aa3317fed" />
 
 ## Where to Find the Tool
 
