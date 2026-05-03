@@ -24,9 +24,7 @@ Tools > PerformanceAnalyzer
 
 This opens the main report generation window.
 
-> Screenshot placeholder: plugin enabled in the Plugins window
-
-> Screenshot placeholder: `Tools > PerformanceAnalyzer`
+<img width="779" height="864" alt="image" src="https://github.com/user-attachments/assets/2ab0e69a-c8c4-4d42-bc9e-654ea8104fa8" />
 
 ## Engine Compatibility
 
