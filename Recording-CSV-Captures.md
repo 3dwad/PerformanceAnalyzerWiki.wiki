@@ -98,10 +98,6 @@ In a typical project, CSV captures are written under:
 <Project>/Saved/Profiling/CSV
 ```
 
-If you are unsure where your file went, start there first.
-
-> Screenshot placeholder: project `Saved/Profiling/CSV` folder in Explorer
-
 ## What to Capture
 
 Good first captures usually focus on one stable scenario, for example:
