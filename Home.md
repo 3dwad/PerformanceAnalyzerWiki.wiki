@@ -1,5 +1,5 @@
 # Performance Analyzer
-<img width="1147" height="703" alt="image" src="https://github.com/user-attachments/assets/f03c9849-c1bf-4524-b8aa-fc6fc73669d8" />
+<img width="1032" height="632" alt="image" src="https://github.com/user-attachments/assets/f03c9849-c1bf-4524-b8aa-fc6fc73669d8" />
 
 Performance Analyzer is an Unreal Engine editor plugin for turning CSV performance captures into readable HTML reports.
 
