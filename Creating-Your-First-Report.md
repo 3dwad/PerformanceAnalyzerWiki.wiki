@@ -21,7 +21,7 @@ Tools > PerformanceAnalyzer
 
 This opens the **Create CSV Performance Report** window.
 
-> Screenshot placeholder: main report setup window
+<img width="784" height="788" alt="image" src="https://github.com/user-attachments/assets/95ab3316-79e8-4d2b-af66-8a8fa7a2ce9e" />
 
 ## Step 2: Add a CSV File
 
@@ -87,9 +87,7 @@ On success, the plugin:
 - updates the status text with the file path
 - opens the report inside an embedded browser window
 
-> Screenshot placeholder: successful report generation status
-
-> Screenshot placeholder: generated HTML report in embedded browser
+<img width="1284" height="732" alt="image" src="https://github.com/user-attachments/assets/c28579c7-5da1-425e-929c-b050e1b66458" />
 
 ## What the Plugin Generates
 
