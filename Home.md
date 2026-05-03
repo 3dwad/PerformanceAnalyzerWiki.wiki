@@ -1,4 +1,5 @@
 # Performance Analyzer
+<img width="1147" height="703" alt="image" src="https://github.com/user-attachments/assets/f03c9849-c1bf-4524-b8aa-fc6fc73669d8" />
 
 Performance Analyzer is an Unreal Engine editor plugin for turning CSV performance captures into readable HTML reports.
 
@@ -57,12 +58,6 @@ If you only want the shortest possible path to your first report:
 7. In the editor, open `Tools > PerformanceAnalyzer`.
 8. Add the CSV file, choose an output folder, and click **Generate Single Report**.
 9. The plugin writes a timestamped HTML report and opens it in an embedded browser window.
-
-> Screenshot placeholder: plugin menu entry under `Tools > PerformanceAnalyzer`
-
-> Screenshot placeholder: report setup window with one CSV selected
-
-> Screenshot placeholder: generated HTML report open in the editor browser window
 
 ## Notes Before You Begin
 
