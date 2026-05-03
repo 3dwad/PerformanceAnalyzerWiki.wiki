@@ -61,6 +61,9 @@ A practical example:
 
 This writes a CSV capture to disk.
 
+For the full list of CSV profiler options, categories, and automation APIs, see the official documentation:
+[Unreal Engine CSV Profiler](https://dev.epicgames.com/documentation/unreal-engine/csv-profiler?application_version=4.27)
+
 ## Recording GPU Stats
 
 Unreal's CSV profiler also supports **GPU stats**.

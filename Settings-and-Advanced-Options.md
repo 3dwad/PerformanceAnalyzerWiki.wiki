@@ -123,7 +123,33 @@ Practical guidance:
 
 Open the **Advanced** section when you need more control.
 
-> Screenshot placeholder: expanded Advanced section
+### Target FPS
+
+Sets the frame-rate budget target.
+
+Used for:
+
+- the **MVP** (Missed Frame Percentage) column in the FPS Chart table
+- the over-budget banner threshold
+
+Default: `60`. Common values: `30`, `60`, `90`, `120`.
+
+### Bottleneck Smooth Frames
+
+Controls the smoothing window for the bottleneck zone visualization on the Main Metrics graph.
+
+- Smaller values react faster to momentary spikes
+- Larger values produce broader, calmer zones that reflect sustained trends
+
+Default: `20`.
+
+### Cell Saturation
+
+Controls the intensity of heat-map colors in summary tables.
+
+- `0` — grayscale (no color)
+- `0.8` — default
+- `1.0` — full saturation
 
 ### Metrics to Show
 
@@ -216,38 +242,107 @@ If your team has project-specific metrics or different performance targets, this
 
 ### `MainMetrics.json`
 
-Controls the headline metrics shown in the top-level overview.
+Controls the headline metrics shown in the FPS Chart table at the top of the report.
 
-Use this file when you want to change which metrics get the most immediate visibility in reports.
+#### Format
 
-Examples of good candidates:
+A JSON array of exact stat names (no wildcards):
 
-- core frame timing metrics
-- draw calls
-- memory usage
-- dynamic resolution indicators
-- project-specific KPI metrics
+```json
+[
+    "FrameTime",
+    "GameThreadTime",
+    "RenderThreadTime",
+    "RHIThreadTime",
+    "GPUTime",
+    "RHI/DrawCalls",
+    "DynamicResolutionPercentage",
+    "MemoryFreeMB",
+    "PhysicalUsedMB",
+    "Basic/TicksQueued"
+]
+```
+
+Stats not present in the current CSV are silently skipped — no error.
+
+To add your own KPI metric, append its exact CSV column name to the array:
+
+```json
+[
+    "FrameTime",
+    "GameThreadTime",
+    "MyGame/CriticalSystemMs"
+]
+```
+
+Good candidates for this list:
+
+- core frame timing metrics (always include `FrameTime`)
+- draw calls and memory when those are primary concerns
+- project-specific KPI metrics that the whole team should always check
 
 ### `MetricGroups.json`
 
 Controls how metrics are grouped into report sections and graph blocks.
 
-This file defines things like:
+The file is a JSON array. Each element defines one breakdown section.
 
-- section titles
-- metric patterns
-- ignore patterns
-- stacked graph groups
-- group main metrics
-- hierarchy trimming
-- thresholds for inclusion
+#### Field reference
 
-Use this file when you want to:
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `Title` | string | yes | Section heading shown in the report |
+| `Stats` | string array | yes | Stat name patterns to include — supports `*` wildcards |
+| `Ignore` | string array | no | Patterns to exclude from the Stats match |
+| `Stacked` | bool | no | Render as a stacked area graph (default: false) |
+| `MainStat` | string | no | Reference stat drawn as a solid line over the stack |
+| `HideStatPrefix` | string | no | Strip this prefix from legend labels to reduce noise |
+| `NoSmooth` | bool | no | Disable graph smoothing for this group (default: false) |
+| `GenerateNoSmoothVariant` | bool | no | Add a collapsible raw (unsmoothed) variant below the graph |
+| `MaxHierarchyDepth` | int | no | Trim stat hierarchy to this depth |
+| `Threshold` | number | no | Skip stats whose average is below this value (ms) |
 
-- create project-specific breakdown sections
-- split large subsystems into smaller groups
-- hide noisy metric prefixes
-- change which metrics appear together
+#### Example — adding a custom subsystem breakdown
+
+Suppose your game records `MySystem/Task1`, `MySystem/Task2`, and `MySystem/Total` in CSV.
+Add a new entry anywhere in the array:
+
+```json
+{
+    "Title": "My System Breakdown",
+    "Stats": [
+        "MySystem/*",
+        "MySystem/Total"
+    ],
+    "Stacked": true,
+    "MainStat": "MySystem/Total",
+    "HideStatPrefix": "MySystem/",
+    "GenerateNoSmoothVariant": true
+}
+```
+
+The section will appear in the report sorted by its timing contribution — no position in the file matters for visual order.
+
+#### Example — focused group with explicit stats and noise filter
+
+```json
+{
+    "Title": "Chaos Physics Detail",
+    "Stats": [
+        "Exclusive/GameThread/Physics",
+        "Exclusive/GameThread/Vehicle*",
+        "ChaosPhysics/*"
+    ],
+    "Ignore": [
+        "ChaosPhysics/AABBTree*"
+    ],
+    "Stacked": true,
+    "HideStatPrefix": "Exclusive/GameThread/",
+    "Threshold": 0.1
+}
+```
+
+`Ignore` removes noisy low-level stats from the match even if they fit the `Stats` pattern. `Threshold` skips stats whose average stays below 0.1 ms.
 
 ### `MetricBudgets.json`
 
@@ -255,37 +350,114 @@ Defines performance budgets for key metrics.
 
 These budgets are used for:
 
-- budget-aware highlighting
-- in-budget / over-budget messaging
-- prioritizing advice in single reports
+- budget-aware cell highlighting in summary tables (green = within budget, red = over)
+- the over-budget banner in single reports
+- prioritizing advice in the Major Contributors section
 
-Use this file when you want to align the report with your target platform or internal performance goals.
+#### Format
 
-Typical examples:
+A flat JSON object. Keys are exact stat names. Values are the budget in the stat's native unit — milliseconds for timing stats, count for draw calls, MB for memory.
 
-- `FrameTime`
-- `GameThreadTime`
-- `RenderThreadTime`
-- `GPUTime`
-- `RHI/DrawCalls`
+```json
+{
+    "FrameTime":        16.7,
+    "GameThreadTime":   16.7,
+    "RenderThreadTime": 16.7,
+    "RHIThreadTime":    16.7,
+    "GPUTime":          16.7,
+    "RHI/DrawCalls":    3000
+}
+```
+
+#### How to add a budget for your own metric
+
+Open `Config/MetricBudgets.json` and add one line:
+
+```json
+{
+    "FrameTime":            16.7,
+    "GameThreadTime":       16.7,
+    "MySystem/Total":       2.0
+}
+```
+
+The stat name must match the CSV column name exactly (case-insensitive).
+
+The budget value for timing metrics is in **milliseconds**. For a 60 FPS target use `16.7`; for 30 FPS use `33.3`; for 120 FPS use `8.3`.
+
+#### Changing targets for a different platform or quality level
+
+The simplest approach is to keep one `MetricBudgets.json` per platform tier and swap it in before generating reports. Values are plain numbers, so a find-and-replace across the file works for bulk adjustments.
 
 ### `MetricDescriptions.json`
 
 Defines the built-in explanations shown for metrics inside the HTML report.
 
-Each description can contain:
+The root `Config/MetricDescriptions.json` is just an include list. The actual entries live in category files under `Config/MetricDescriptions/`:
 
-- what the metric means
-- what affects it
-- how to speed it up
+```text
+Config/MetricDescriptions/Core.json
+Config/MetricDescriptions/GameThread.json
+Config/MetricDescriptions/RenderThread.json
+Config/MetricDescriptions/GPU.json
+Config/MetricDescriptions/RenderingResources.json
+Config/MetricDescriptions/Memory.json
+Config/MetricDescriptions/Physics.json
+Config/MetricDescriptions/IO.json
+Config/MetricDescriptions/Misc.json
+Config/MetricDescriptions/Android.json
+```
 
-Use this file when you want the report to teach your team how to interpret project-specific metrics, not just generic Unreal ones.
+#### Format
 
-This is especially valuable if:
+Each category file is a JSON object. Keys are exact stat names. Each value is an object with three optional fields — all are arrays of strings:
 
-- your designers or producers read the reports
-- you have custom CSV metrics
-- you want consistent optimization guidance across the team
+| Field | Description |
+|---|---|
+| `What` | One sentence describing what the metric measures |
+| `Affects` | Bullet list of systems or settings that drive this metric up or down |
+| `Optimize` | Bullet list of concrete actions to reduce the metric |
+
+All three fields are optional — you can include any subset.
+
+#### Example entry
+
+```json
+{
+    "MySystem/Total": {
+        "What": "Total game-thread time spent in MySystem per frame (ms).",
+        "Affects": [
+            "Number of active MySystem entities",
+            "MySystem.MaxBudgetMs CVar — caps processing per frame"
+        ],
+        "Optimize": [
+            "Reduce active entity count via pooling or LOD deactivation",
+            "Lower MySystem.MaxBudgetMs and spread work across frames",
+            "Profile MySystem/Task* sub-stats to find the heaviest operation"
+        ]
+    }
+}
+```
+
+#### How to add a description for your own metric
+
+1. Open the most relevant category file (or create a new one, e.g. `Config/MetricDescriptions/MyProject.json`).
+2. Add your entry using the format above.
+3. If you created a new file, add it to `Config/MetricDescriptions.json`:
+
+```json
+{
+    "Includes": [
+        "MetricDescriptions/Core.json",
+        "MetricDescriptions/GameThread.json",
+        "MetricDescriptions/MyProject.json"
+    ]
+}
+```
+
+The stat name key must match the CSV column name exactly (case-insensitive).
+
+This is especially valuable if designers or producers read the reports — every metric can carry its own plain-English explanation without the reader needing to look elsewhere.
 
 ### `HigherIsBetterPatterns.json`
 
@@ -321,3 +493,8 @@ For most teams, a good order is:
 - `MetricBudgets.json`
 - `MetricDescriptions.json`
 - `HigherIsBetterPatterns.json`
+
+## Further Reading
+
+- [Unreal Engine CSV Profiler](https://dev.epicgames.com/documentation/unreal-engine/csv-profiler?application_version=4.27) — full reference for CSV profiler commands and categories
+- [CSVToSVG Tool](https://dev.epicgames.com/documentation/unreal-engine/csvtosvg-tool?application_version=4.27) — all flags available via the **ExtraArgs** field and `-ExtraArgs=` commandlet argument

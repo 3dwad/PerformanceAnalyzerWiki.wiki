@@ -67,6 +67,18 @@ If omitted, the plugin uses:
 <Project>/Saved/PerformanceReports
 ```
 
+### `-ReportName=`
+
+Optional.
+
+Sets the output HTML filename. The `.html` extension is added automatically if omitted.
+
+Example:
+
+```text
+-ReportName="Nightly_Perf_Baseline"
+```
+
 ### `-ExtraArgs=`
 
 Optional.
@@ -78,6 +90,9 @@ Example:
 ```text
 -ExtraArgs="-smooth -showAverages -theme dark -interactive -colourOffset 2"
 ```
+
+For the full list of CSVToSVG flags (smoothing, themes, event display, graph sizing, and more), see:
+[CSVToSVG Tool documentation](https://dev.epicgames.com/documentation/unreal-engine/csvtosvg-tool?application_version=4.27)
 
 ### `-ShowEvents=`
 
@@ -153,6 +168,56 @@ Example:
 -CellSaturation=0.8
 ```
 
+### `-TargetFps=`
+
+Optional.
+
+Sets the frame-rate budget target used for the MVP (Missed Frame Percentage)
+column in the FPS Chart table and the over-budget banner.
+Overrides the project-settings default.
+
+Default: `60`
+
+Example:
+
+```text
+-TargetFps=30
+```
+
+### `-Width=`
+
+Optional.
+
+SVG graph width in pixels.
+
+Default: `1760`
+
+Example:
+
+```text
+-Width=1440
+```
+
+### `-BottleneckSmoothFrames=`
+
+Optional.
+
+Smoothing window (full frame count) for bottleneck zone detection overlaid on
+the Main Metrics graph in single reports. Larger values produce broader, calmer
+zones; smaller values react faster to momentary spikes.
+
+Default: `20`
+
+Example:
+
+```text
+-BottleneckSmoothFrames=60
+```
+
+> **Note:** Graph height is not a direct commandlet argument. To change it,
+> pass `-height <px>` inside `-ExtraArgs=`, for example:
+> `-ExtraArgs="-smooth -showAverages -height 400"`
+
 ### `-CompareDifferent`
 
 Optional flag.
@@ -227,3 +292,9 @@ Typical usage pattern:
 - [Recording CSV Captures](Recording-CSV-Captures)
 - [Settings and Advanced Options](Settings-and-Advanced-Options)
 - [Troubleshooting](Troubleshooting)
+
+## Further Reading
+
+- [Unreal Engine CSV Profiler](https://dev.epicgames.com/documentation/unreal-engine/csv-profiler?application_version=4.27) — full reference for CSV profiler commands, categories, and automation APIs
+- [CSVToSVG Tool](https://dev.epicgames.com/documentation/unreal-engine/csvtosvg-tool?application_version=4.27) — all flags available via `-ExtraArgs=`
+- [A Tech Artist's Guide to Automated Performance Testing](https://dev.epicgames.com/community/learning/talks-and-demos/0zx9/unreal-engine-a-tech-artist-s-guide-to-automated-performance-testing-unreal-fest-bali-2025) — Unreal Fest Bali 2025 talk covering end-to-end automated performance pipelines with CSV profiling

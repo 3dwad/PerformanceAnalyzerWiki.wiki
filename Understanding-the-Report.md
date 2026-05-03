@@ -19,20 +19,20 @@ The high-level layout is similar, but the content focus is different:
 A single report can include:
 
 - top summary cards
+- command-line metadata
 - a budget banner
-- a **Performance Advice** section
-- grouped summary tables
-- grouped graphs
+- FPS Chart and Hitches tables
+- a **Performance Advice** section (Major Contributors)
+- grouped graphs and summary tables sorted by weight
 - per-metric descriptions
 - optional event markers
-- command-line metadata
 
-The summary cards at the top include information such as:
+The summary cards at the top show:
 
-- frame count
-- number of metric groups
-- total time
-- hitch count
+- **Avg FPS** — average frame rate with avg frame time in ms
+- **Capture duration** — total recording time and frame count
+- **Over budget** — percentage of frames that exceeded the frame budget (falls back to hitch count if no budget is configured)
+- **Likely bottleneck** — the dominant pillar (GPU / Game Thread / Render Thread) with its average ms
 
 ## Comparison Report Contents
 
@@ -78,11 +78,25 @@ These are intended to answer the first questions quickly:
 - Are draw calls or memory suspicious?
 - Is dynamic resolution active?
 
-## Budget Highlighting
+## Budget Banner
 
-Some metrics have configured budgets.
+The budget banner appears near the top of a full single report and answers several questions at a glance.
 
-Examples include:
+**Status line** — green checkmark (within budget) or amber warning (over budget).
+
+**Frame time summary** — average frame time, FPS, configured budget, and how many ms over budget on average.
+
+**Frames over budget** — percentage of frames that exceeded the budget and total seconds above budget.
+
+**Thread overview** — average ms for Game Thread, Render Thread, RHI Thread, and GPU. This is the fastest way to identify the likely bottleneck without scrolling.
+
+**Likely bottleneck** — the dominant pipeline stage identified automatically.
+
+**Wait diagnostics** — if a thread is spending significant time blocked (waiting for GPU sync, Render Thread, physics, etc.), the banner describes the blocking event and its duration.
+
+The budget banner also drives cell colorization in summary tables and the prioritization of advice in the Major Contributors section.
+
+Budgets are defined per metric in `Config/MetricBudgets.json`. Common budgeted metrics:
 
 - `FrameTime`
 - `GameThreadTime`
@@ -91,15 +105,29 @@ Examples include:
 - `GPUTime`
 - `RHI/DrawCalls`
 
-When a budget exists, the report can use it to:
+## Bottleneck Zone Visualization
 
-- colorize values
-- show whether the run is within budget
-- prioritize advice
+Single reports overlay colored zone bars on the **Main Metrics** graph to show which pipeline stage was the bottleneck at each point in the capture:
 
-In a full single report, the budget banner at the top helps answer a simple question:
+- **Orange** — GPU-bound (GPU dominates the frame)
+- **Red** — Game Thread-bound (GT CPU work is the long pole)
+- **Green** — Render Thread-bound
 
-- **Is this capture within budget or over budget?**
+Zones are only visible when the CSV contains pipeline stats (`GameThreadTime`, `RenderThreadTime`, `GPUTime`). The smoothing window for zone detection is configurable via **Bottleneck Smooth Frames** in Advanced settings (or `-BottleneckSmoothFrames=` in the commandlet).
+
+A long solid orange zone means the session was consistently GPU-bound. Alternating zones indicate the bottleneck shifts, which often points to CPU-GPU sync issues or variable scene complexity.
+
+## GPU Stats Warning
+
+If the CSV does not contain GPU timing stats, a warning banner appears at the top of the report. The breakdown graphs will be missing GPU sections and bottleneck zone colors will not reflect GPU load.
+
+To capture GPU stats, enable them before recording:
+
+```text
+r.GPUCsvStatsEnabled 1
+```
+
+or start with `-csvGpuStats` on the command line.
 
 ## Performance Advice
 
@@ -127,19 +155,37 @@ These descriptions are shown inline inside the report and are one of the plugin'
 
 ## Graph Groups
 
-The plugin organizes metrics into logical groups such as:
+The plugin organizes metrics into logical groups. The default set (from `Config/MetricGroups.json`) includes:
 
+**Core timing**
 - Main Metrics
 - Gamethread Breakdown
-- Gamethread Waits
+- Gamethread Physics
 - Renderthread Breakdown
+
+**GPU**
 - GPU Breakdown
 - Lumen GPU
 - Shadow Rendering
 - Nanite GPU
+- Nanite Streaming
 - Post-Processing GPU
+- Scene / GPU Scene
+
+**Systems**
 - Niagara Breakdown
+- Ticks Queued / Ticks Breakdown
+- Actor Counts
+- Animation Budget
+- Dynamic Resolution
+
+**Memory and misc**
 - Physical Memory
+- RHI Drawcalls
+- Log Counts
+- Android Memory, Thermals, CPU, GPU (platform-specific)
+
+Groups are sorted by their total timing contribution — the heaviest breakdown appears first, directly below the Major Contributors section. Auto-discovered single-stat metrics always appear below curated groups.
 
 This grouping makes it easier to move from high-level symptoms to a more specific subsystem.
 
@@ -191,12 +237,13 @@ Compact mode is useful when:
 
 For a first-time user, this reading order usually works best:
 
-1. Check the top summary cards.
-2. Check `FrameTime`, `GameThreadTime`, `RenderThreadTime`, and `GPUTime`.
-3. Look for over-budget metrics.
-4. Open the relevant breakdown group.
-5. Review metric descriptions and optimization guidance.
-6. Compare related metrics rather than judging one number in isolation.
+1. Check the top summary cards — **Avg FPS**, **Over budget**, and **Likely bottleneck**.
+2. Read the budget banner — it already shows thread averages, the dominant bottleneck, and wait diagnostics without any scrolling.
+3. Look at the Main Metrics graph and the bottleneck zone colors to understand how the bottleneck behaves over time.
+4. Open the **Major Contributors** section for the primary bottleneck domain.
+5. Scroll to the first breakdown graph (sorted heaviest-first) for the affected subsystem.
+6. Review metric descriptions and optimization guidance.
+7. Compare related metrics rather than judging one number in isolation.
 
 ## Next Step
 
