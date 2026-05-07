@@ -39,8 +39,9 @@ If this is your first time using the plugin, follow the pages in this order:
 3. [Creating Your First Report](Creating-Your-First-Report)
 4. [Understanding the Report](Understanding-the-Report)
 5. [Settings and Advanced Options](Settings-and-Advanced-Options)
-6. [Commandlet and CI](Commandlet-and-CI)
-7. [Troubleshooting](Troubleshooting)
+6. [Adding Custom Stats](Adding-Custom-Stats)
+7. [Commandlet and CI](Commandlet-and-CI)
+8. [Troubleshooting](Troubleshooting)
 
 ## Quick Start
 
@@ -72,5 +73,6 @@ If you only want the shortest possible path to your first report:
 - [Creating Your First Report](Creating-Your-First-Report)
 - [Understanding the Report](Understanding-the-Report)
 - [Settings and Advanced Options](Settings-and-Advanced-Options)
+- [Adding Custom Stats](Adding-Custom-Stats)
 - [Commandlet and CI](Commandlet-and-CI)
 - [Troubleshooting](Troubleshooting)
